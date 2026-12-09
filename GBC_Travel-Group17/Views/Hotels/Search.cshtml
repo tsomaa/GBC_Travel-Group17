@@ -1,0 +1,99 @@
+@using System.Globalization
+@model IEnumerable<GBC_Travel_Group17.Models.Hotel>
+
+@{
+    ViewData["Title"] = "Search";
+}
+
+<form class="search-form" id="hotel-search" asp-controller="Hotels" asp-action="Search" method="get">
+    <div class="search-field">
+        <label for="location">Destination</label>
+        <input type="text" id="location" name="location" placeholder="City or location" value="@ViewBag.Location" required />
+    </div>
+
+    <div class="search-field">
+        <label for="stars">Minimum stars</label>
+        <select id="stars" name="minStars">
+            <option value="0" selected="@(ViewBag.MinStars == 0)">Any rating</option>
+            <option value="3" selected="@(ViewBag.MinStars == 3)">3 stars</option>
+            <option value="4" selected="@(ViewBag.MinStars == 4)">4 stars</option>
+            <option value="5" selected="@(ViewBag.MinStars == 5)">5 stars</option>
+        </select>
+    </div>
+
+    <div class="search-field">
+        <label for="rooms">Rooms</label>
+        <input type="number" id="rooms" name="rooms" min="1" value="@ViewBag.Rooms" required />
+    </div>
+
+    <button type="submit" class="search-submit">Search hotels</button>
+</form>
+
+
+<div class="flights-search-container">
+    <aside class="filter">
+        <h1>Filter</h1>
+        <h2>Price range</h2>
+        
+        <form asp-controller="Hotels" asp-action="Search" method="get">
+            <input type="hidden" name="location" value="@ViewBag.Location" />
+            <input type="hidden" name="minStars" value="@ViewBag.MinStars" />
+            <input type="hidden" name="rooms" value="@ViewBag.Rooms" />
+            
+            <input type="number" id="min-price" name="minPrice" placeholder="Min $" value="@ViewBag.MinPrice"/>
+            <input type="number" id="max-price" name="maxPrice" placeholder="Max $" value="@ViewBag.MaxPrice"/>
+
+            <button type="submit" class="filter-submit">Apply Filters</button>
+        </form>
+    </aside>
+    
+    <div class="flights-main">
+        <h1>@Model.Count() Hotels Found.</h1>
+        
+        @if (!Model.Any())
+        {
+            <p>No Results.</p>
+        }
+        else
+        {
+            @foreach (var hotel in Model)
+            {
+                string hotelImage = hotel.Name switch
+                {
+                    "Grand Baie Luxury Resort & Spa" => "lux-grand-baie-resort.jpg",
+                    "Coin de Mire Eco-Lodge"         => "coin-de-mire.jpg",
+                    "Mekong Oasis Heritage Inn"      => "pavilion.jpg",
+                    "Luang Prabang Sanctuary Hotel"  => "laung.jpg",
+                    "Palawan Paradise Island Villas" => "island.jpg",
+                    _ => ""
+                };
+
+                <div class="result-boxes">
+                    @if (!string.IsNullOrEmpty(hotelImage))
+                    {
+                        <img class="result-image" 
+                             src="~/images/@hotelImage" 
+                             onerror="this.style.display='none';" 
+                             alt="@hotel.Name Cover" />
+                    }
+                    else
+                    {
+                        <img class="result-image" 
+                             src="~/images/grandbaie.jpeg" 
+                             onerror="this.style.display='none';" 
+                             alt="Default Hotel" />
+                    }
+
+                    <h1 class="result-title">@hotel.Name</h1>
+                    <h2 class="result-subheader">Rating: @hotel.StarRating Stars (@hotel.City, @hotel.Country)</h2>
+            
+                    <h1 class="result-header-2">Rooms Available: @hotel.RoomsAvailable</h1>
+                    <h2 class="result-subheader-2">Amenities: @hotel.Amenities</h2>
+            
+                    <h1 class="result-price">@hotel.PricePerNight.ToString("C2", CultureInfo.GetCultureInfo("en-CA"))</h1>
+                    <a class="result-details" asp-controller="Hotels" asp-action="Details" asp-route-id="@hotel.Id">View Details</a>
+                </div>
+            }
+        }
+    </div>
+</div>

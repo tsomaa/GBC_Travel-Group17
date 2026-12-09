@@ -12,8 +12,12 @@ public class Hotel
     public string Name { get; set; } = string.Empty;
 
     [Required]
-    [StringLength(200)]
-    public string Location { get; set; } = string.Empty;
+    [StringLength(100, ErrorMessage = "City name cannot exceed 100 characters.")]
+    public string City { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100, ErrorMessage = "Country name cannot exceed 100 characters.")]
+    public string Country { get; set; } = string.Empty;
 
     [Required]
     [Range(1, 5, ErrorMessage = "Star rating must be between 1 and 5.")]

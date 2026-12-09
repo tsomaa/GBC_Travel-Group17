@@ -1,0 +1,42 @@
+@model GBC_Travel_Group17.Models.Hotel
+
+@{
+    ViewData["Title"] = "Hotel Details";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 800px;">
+        <div class="card-header bg-success text-white p-3">
+            <h2 class="mb-0">🏨 Hotel Accommodation Details</h2>
+        </div>
+        <div class="card-body p-4">
+            <div class="row mb-4">
+                <div class="col-md-7">
+                    <h3 class="text-success fw-bold">@Model.Name</h3>
+                    <p class="fs-5 text-warning mb-1">@string.Concat(Enumerable.Repeat("★", Model.StarRating)) <span class="text-muted fs-6">(@Model.StarRating Star Property)</span></p>
+                    <p class="text-muted"><i class="bi bi-geo-alt-fill"></i> Location: <strong>@Model.City, @Model.Country</strong></p>
+                </div>
+                <div class="col-md-5 text-md-end">
+                    <h2 class="text-success fw-bold">$@Model.PricePerNight <small class="fs-6 text-muted">/ night</small></h2>
+                    <span class="badge bg-info text-dark p-2 fs-6">🛏️ @Model.RoomsAvailable Rooms Left</span>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="my-4">
+                <h5 class="text-secondary fw-bold mb-3">✨ Premium Included Amenities</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var amenity in Model.Amenities.Split(','))
+                    {
+                        <span class="badge bg-light text-dark border p-2.5 fs-6 shadow-xs">✔️ @amenity.Trim()</span>
+                    }
+                </div>
+            </div>
+
+            <div class="mt-5 d-flex gap-2">
+                <a href="/Home/Index?serviceType=hotels" class="btn btn-outline-secondary">← Back to Search</a>
+            </div>
+        </div>
+    </div>
+</div>
