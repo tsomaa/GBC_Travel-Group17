@@ -1,0 +1,113 @@
+@using System.Globalization
+@model IEnumerable<GBC_Travel_Group17.Models.Flight>
+
+@{
+    ViewData["Title"] = "Search";
+}
+
+<form class="search-form"
+      id="flight-search"
+      asp-controller="Flights"
+      asp-action="Search"
+      method="get">
+
+    <div class="search-field">
+        <label for="origin">From</label>
+        <input type="text"
+               id="origin"
+               name="origin"
+               placeholder="Departure city"
+               value="@ViewBag.Origin"
+               required />
+    </div>
+
+    <div class="search-field">
+        <label for="destination">To</label>
+        <input type="text"
+               id="destination"
+               name="destination"
+               placeholder="Destination city"
+               value="@ViewBag.Destination"
+               required />
+    </div>
+
+    <div class="search-field">
+        <label for="departure">Departure</label>
+        <input type="date"
+               id="departure"
+               name="departure"
+               value="@(ViewBag.Departure is DateTime date ? date.ToString("yyyy-MM-dd") : "")"
+               required />
+    </div>
+
+    <button type="submit" class="search-submit">
+        Search flights
+    </button>
+</form>
+
+
+<div class="flights-search-container">
+    <aside class="filter">
+        <h1>Filter</h1>
+        <h2>Price range</h2>
+        
+        <form asp-controller="Flights" asp-action="Search" method="get">
+            <input type="hidden" name="origin" value="@ViewBag.Origin" />
+            <input type="hidden" name="destination" value="@ViewBag.Destination" />
+            <input type="hidden" name="departure" value="@(ViewBag.Departure is DateTime dep ? dep.ToString("yyyy-MM-dd") : "")" />
+            
+            <input type="number" id="min-price" name="minPrice" placeholder="Min $" value="@ViewBag.MinPrice"/>
+            <input type="number" id="max-price" name="maxPrice" placeholder="Max $" value="@ViewBag.MaxPrice"/>
+
+            <button type="submit" class="filter-submit">Apply Filters</button>
+        </form>
+    </aside>
+    
+    <div class="flights-main">
+        <h1>@Model.Count() Flights Found.</h1>
+        
+        @if (!Model.Any())
+        {
+            <p>No Results.</p>
+        }
+        else
+        {
+            @foreach (var flight in Model)
+            {
+                // This converts your DB records directly to match the names from your image file tree structure
+                string imageFileName = flight.Airline switch
+                {
+                    "Air Mauritius" => "Air-Mauritius.png",
+                    "Cebu Pacific" => "Cebu-Pacific.jpg",
+                    "Emirates" => "Emirates.png",
+                    "Lao Airlines" => "Lao Airlines.png",
+                    "Philippine Airlines" => "Phillippine.png",
+                    "Singapore Airlines" => "sinapore.png",
+                    "Spirit" => "spirit.png",
+                    "Thai Airways" => "Thai.jpg",
+                    "WestJet" => "westjet.png",
+                    _ => ""
+                };
+
+                <div class="result-boxes">
+                    @if (!string.IsNullOrEmpty(imageFileName))
+                    {
+                        <img class="result-image" 
+                             src="~/images/@imageFileName" 
+                             onerror="this.style.display='none';" 
+                             alt="@flight.Airline Logo" />
+                    }
+
+                    <h1 class="result-title">@flight.Airline</h1>
+                    <h2 class="result-subheader">@flight.FlightNumber</h2>
+            
+                    <h1 class="result-header-2">@flight.DepartureTime.ToString("hh:mm tt") -> @flight.ArrivalTime.ToString("hh:mm tt")</h1>
+                    <h2 class="result-subheader-2">@flight.Origin -> @flight.Destination</h2>
+            
+                    <h1 class="result-price">@flight.Price.ToString("C2", CultureInfo.GetCultureInfo("en-CA"))</h1>
+                    <a class="result-details" asp-controller="Flights" asp-action="Details" asp-route-id="@flight.Id">View Details</a>
+                </div>
+            }
+        }
+    </div>
+</div>

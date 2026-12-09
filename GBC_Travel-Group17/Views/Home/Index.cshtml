@@ -1,8 +1,128 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<main class="travel-home">
+    <section class="travel-hero">
+        <div class="container">
+            <h1>Where to next?</h1>
+            <p>Find flights and hotels for your next adventure.</p>
+
+            <div class="travel-search">
+                <div class="search-tabs">
+                    <button type="button"
+                            class="search-tab active"
+                            id="btn-tab-flights"
+                            onclick="switchSearchTab('flights')">
+                        Flights
+                    </button>
+
+                    <button type="button"
+                            class="search-tab"
+                            id="btn-tab-hotels"
+                            onclick="switchSearchTab('hotels')">
+                        Hotels
+                    </button>
+                </div>
+
+                <form class="search-form" id="flight-search" asp-controller="Flights" asp-action="Search" method="get" style="display: flex;">
+                    <div class="search-field">
+                        <label for="origin">From</label>
+                        <input type="text" id="origin" name="origin" placeholder="Departure city" required />
+                    </div>
+
+                    <div class="search-field">
+                        <label for="destination">To</label>
+                        <input type="text" id="destination" name="destination" placeholder="Destination city" required />
+                    </div>
+
+                    <div class="search-field">
+                        <label for="departure">Departure</label>
+                        <input type="date" id="departure" name="departure" required />
+                    </div>
+
+                    <button type="submit" class="search-submit">Search flights</button>
+                </form>
+                
+                <form class="search-form" id="hotel-search" asp-controller="Hotels" asp-action="Search" method="get" style="display: none;">
+                    <div class="search-field">
+                        <label for="location">Destination</label>
+                        <input type="text" id="location" name="location" placeholder="City or location" required />
+                    </div>
+
+                    <div class="search-field">
+                        <label for="stars">Minimum stars</label>
+                        <select id="stars" name="minStars">
+                            <option value="0">Any rating</option>
+                            <option value="3">3 stars</option>
+                            <option value="4">4 stars</option>
+                            <option value="5">5 stars</option>
+                        </select>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="rooms">Rooms</label>
+                        <input type="number" id="rooms" name="rooms" min="1" value="1" required />
+                    </div>
+
+                    <button type="submit" class="search-submit">Search hotels</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <section class="travel-explore container">
+        <h2>Explore destinations</h2>
+        <p>Discover somewhere new for your next trip.</p>
+
+        <div class="destination-grid" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 25px;">
+            
+            <article class="destination-card" style="width: 320px; background-color: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); text-align: left;">
+                <img src="~/images/grandbaie.jpeg" alt="Mauritius" style="width: 100%; height: 200px; object-fit: cover; display: block;" />
+                <h3 style="padding: 0 15px; margin-top: 12px; font-size: 1.25rem;">Grand Baie</h3>
+                <p style="padding: 0 15px; padding-bottom: 15px; color: #666; margin-top: 4px;">Mauritius</p>
+            </article>
+
+            <article class="destination-card" style="width: 320px; background-color: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); text-align: left;">
+                <img src="~/images/Laos.jpg" alt="Laos" style="width: 100%; height: 200px; object-fit: cover; display: block;" />
+                <h3 style="padding: 0 15px; margin-top: 12px; font-size: 1.25rem;">Luang Prabang</h3>
+                <p style="padding: 0 15px; padding-bottom: 15px; color: #666; margin-top: 4px;">Laos</p>
+            </article>
+
+            <article class="destination-card" style="width: 320px; background-color: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); text-align: left;">
+                <img src="~/images/palawan.jpg" alt="Philippines" style="width: 100%; height: 200px; object-fit: cover; object-position: center; display: block;" />
+                <h3 style="padding: 0 15px; margin-top: 12px; font-size: 1.25rem;">Palawan</h3>
+                <p style="padding: 0 15px; padding-bottom: 15px; color: #666; margin-top: 4px;">Philippines</p>
+            </article>
+            
+            <article class="destination-card" style="width: 320px; background-color: #ffffff; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); text-align: left;">
+                <img src="~/images/newyork.jpg" alt="New York" style="width: 100%; height: 200px; object-fit: cover; object-position: center; display: block;" />
+                <h3 style="padding: 0 15px; margin-top: 12px; font-size: 1.25rem;">New York City</h3>
+                <p style="padding: 0 15px; padding-bottom: 15px; color: #666; margin-top: 4px;">United States</p>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+<script>
+    function switchSearchTab(tabName) {
+        const flightForm = document.getElementById('flight-search');
+        const hotelForm = document.getElementById('hotel-search');
+        const flightBtn = document.getElementById('btn-tab-flights');
+        const hotelBtn = document.getElementById('btn-tab-hotels');
+
+        if (tabName === 'flights') {
+            if(flightForm) flightForm.style.display = 'flex';
+            if(hotelForm) hotelForm.style.display = 'none';
+            if(flightBtn) flightBtn.classList.add('active');
+            if(hotelBtn) hotelBtn.classList.remove('active');
+        } else {
+            if(hotelForm) hotelForm.style.display = 'flex';
+            if(flightForm) flightForm.style.display = 'none';
+            if(hotelBtn) hotelBtn.classList.add('active');
+            if(flightBtn) flightBtn.classList.remove('active');
+        }
+    }
+</script>
+
